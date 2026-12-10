@@ -1,0 +1,12 @@
+{
+  "name": "release-guard",
+  "description": "Release Guard plugin for Claude Code",
+  "owner": { "name": "Jadu" },
+  "plugins": [
+    {
+      "name": "release-guard",
+      "source": "./",
+      "description": "Pre-push secret and forbidden-value checks, plus a pre-push review skill"
+    }
+  ]
+}

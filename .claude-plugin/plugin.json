@@ -1,0 +1,8 @@
+{
+  "name": "release-guard",
+  "version": "0.1.0",
+  "description": "Stops git push when it adds a secret or a forbidden production value, and reviews changes before you push",
+  "author": { "name": "Jadu" },
+  "repository": "https://github.com/Rohit-554/release-guard",
+  "license": "MIT"
+}
