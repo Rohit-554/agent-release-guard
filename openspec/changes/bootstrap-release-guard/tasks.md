@@ -7,7 +7,7 @@
 ## 2. Policy
 
 - [x] 2.1 Implement `src/config.js` (defaults, merge, validation, glob matching, `stripDefaults`) and verify `tests/config.test.js` covers invalid regex, unknown check, missing reason and defaults
-- [ ] 2.2 Implement `src/git.js` (run git, added lines per commit, file listing, safe text read) and verify the diff parser test passes
+- [x] 2.2 Implement `src/git.js` (run git, added lines per commit, file listing, safe text read) and verify the diff parser test passes
 
 ## 3. Blocking checks
 
