@@ -86,8 +86,11 @@ function init(argv) {
   if (existsSync(target)) throw new Error(`${path.relative(repo, target)} already exists; edit it, or run release-guard dashboard`);
   const remoteHead = tryGit(repo, ["symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD"]);
   const baseBranch = remoteHead?.replace(/^origin\//, "") || tryGit(repo, ["branch", "--show-current"]) || "main";
-  writeFileSync(target, `${JSON.stringify({ schemaVersion: 1, baseBranch }, null, 2)}\n`);
-  process.stdout.write(`Created ${path.relative(repo, target)} (base branch ${baseBranch}).\nNext: release-guard dashboard, or release-guard check all --full\n`);
+  // Without a lockfile the audit can only ever be incomplete, which would fail every run.
+  const hasLockfile = existsSync(path.join(repo, "package-lock.json"));
+  const policy = { schemaVersion: 1, baseBranch, ...(hasLockfile ? {} : { checks: { audit: false } }) };
+  writeFileSync(target, `${JSON.stringify(policy, null, 2)}\n`);
+  process.stdout.write(`Created ${path.relative(repo, target)} (base branch ${baseBranch}${hasLockfile ? "" : "; dependency audit off, no package-lock.json"}).\nNext: release-guard dashboard, or release-guard check all --full\n`);
   return 0;
 }
 

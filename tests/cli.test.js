@@ -60,7 +60,7 @@ test("init writes a starter policy once", () => {
   const repo = makeRepo();
   commit(repo, { "a.js": "1\n" });
   assert.equal(cli(repo, "init").code, 0);
-  assert.deepEqual(JSON.parse(readFileSync(path.join(repo, "release-guard.config.json"), "utf8")), { schemaVersion: 1, baseBranch: "main" });
+  assert.deepEqual(JSON.parse(readFileSync(path.join(repo, "release-guard.config.json"), "utf8")), { schemaVersion: 1, baseBranch: "main", checks: { audit: false } });
   assert.equal(cli(repo, "init").code, 2);
 });
 
