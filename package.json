@@ -1,9 +1,10 @@
 {
-  "name": "release-guard",
-  "version": "0.1.0",
+  "name": "agent-release-guard",
+  "version": "0.1.1",
   "description": "Blocks secrets, production values, vulnerable dependencies and failing required tests before they ship, locally and in CI. Configure it from a local dashboard.",
   "type": "module",
   "bin": {
+    "agent-release-guard": "./bin/release-guard.js",
     "release-guard": "./bin/release-guard.js"
   },
   "exports": {
@@ -22,14 +23,29 @@
     "check": "node scripts/check-syntax.mjs",
     "dashboard": "node bin/release-guard.js dashboard"
   },
-  "keywords": ["secrets", "secret-scanning", "pre-push", "git-hooks", "github-action", "claude-code", "security", "ci"],
+  "keywords": [
+    "secrets",
+    "secret-scanning",
+    "pre-push",
+    "git-hooks",
+    "github-action",
+    "claude-code",
+    "security",
+    "ci",
+    "ai-agents",
+    "coding-agents"
+  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Rohit-554/release-guard.git"
+    "url": "git+https://github.com/Rohit-554/agent-release-guard.git"
   },
   "author": "Jadu",
   "license": "MIT",
   "engines": {
     "node": ">=20"
+  },
+  "homepage": "https://github.com/Rohit-554/agent-release-guard#readme",
+  "bugs": {
+    "url": "https://github.com/Rohit-554/agent-release-guard/issues"
   }
 }

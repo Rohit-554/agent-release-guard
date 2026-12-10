@@ -1,5 +1,5 @@
 {
-  "name": "release-guard",
+  "name": "agent-release-guard",
   "description": "Release Guard plugin for Claude Code",
   "owner": { "name": "Jadu" },
   "plugins": [

@@ -12,7 +12,7 @@ test("one job per enabled check, pinned to the ref, no path filters", () => {
   assert.match(yaml, /^ {2}forbidden-values:$/m);
   assert.match(yaml, /^ {2}dependency-audit:$/m);
   assert.doesNotMatch(yaml, /required-tests/);
-  assert.match(yaml, /Rohit-554\/release-guard@v9\.9\.9/);
+  assert.match(yaml, /Rohit-554\/agent-release-guard@v9\.9\.9/);
   assert.match(yaml, /branches: \[develop\]/);
   assert.doesNotMatch(yaml, /paths:/);
 });

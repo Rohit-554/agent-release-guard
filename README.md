@@ -13,8 +13,8 @@ Stop secrets, production values, vulnerable dependencies and failing security te
 
 ```sh
 cd your-repo
-npx github:Rohit-554/release-guard init          # writes release-guard.config.json
-npx github:Rohit-554/release-guard dashboard     # opens the local dashboard
+npx github:Rohit-554/agent-release-guard init          # writes release-guard.config.json
+npx github:Rohit-554/agent-release-guard dashboard     # opens the local dashboard
 ```
 
 In the dashboard you can turn checks on and off, add your own secret patterns and try them against sample text, list production hosts and IDs, record audit exceptions, run every check, install the Git hook, generate the GitHub Actions workflow, and commit the result.
@@ -22,7 +22,7 @@ In the dashboard you can turn checks on and off, add your own secret patterns an
 For a hook that keeps working, install the package rather than running it from the npx cache:
 
 ```sh
-npm install --save-dev github:Rohit-554/release-guard
+npm install --save-dev github:Rohit-554/agent-release-guard
 npx release-guard install-hook
 ```
 
@@ -109,8 +109,8 @@ It listens on `127.0.0.1` only and prints a link with a random session token in 
 **Claude Code.** The repository is also a Claude Code plugin. Its PreToolUse hook runs the `hooks.blockOn` checks whenever Claude runs `git push` in a repository with a policy file, and refuses the push with the findings so Claude fixes them first. The `/release-guard:prepush` skill runs every check and the review notes and walks through fixes.
 
 ```sh
-claude plugin marketplace add Rohit-554/release-guard
-claude plugin install release-guard@release-guard
+claude plugin marketplace add Rohit-554/agent-release-guard
+claude plugin install release-guard@agent-release-guard
 ```
 
 To offer it to everyone who opens your repository, commit [`examples/claude-settings.json`](examples/claude-settings.json) as `.claude/settings.json`.
@@ -129,7 +129,7 @@ Pin the action to a commit SHA, as you would any third-party action. To use the 
 - uses: actions/checkout@v4
   with:
     fetch-depth: 0
-- uses: Rohit-554/release-guard@<sha> # v0.1.0
+- uses: Rohit-554/agent-release-guard@<sha> # v0.1.0
   with:
     check: secrets
     base: ${{ github.event.pull_request.base.sha || github.event.before }}

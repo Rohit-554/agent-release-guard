@@ -1,10 +1,10 @@
 {
   "extraKnownMarketplaces": {
-    "release-guard": {
-      "source": { "source": "github", "repo": "Rohit-554/release-guard" }
+    "agent-release-guard": {
+      "source": { "source": "github", "repo": "Rohit-554/agent-release-guard" }
     }
   },
   "enabledPlugins": {
-    "release-guard@release-guard": true
+    "release-guard@agent-release-guard": true
   }
 }
