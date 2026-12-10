@@ -4,6 +4,7 @@ import path from "node:path";
 import { CONFIG_FILE, configPath, loadConfig } from "../src/config.js";
 import { repoRoot, tryGit } from "../src/git.js";
 import { installHook, reviewPush } from "../src/hooks/git-hook.js";
+import { createDashboard, openBrowser } from "../src/dashboard/server.js";
 import { formatReview, scanReview } from "../src/review.js";
 import { generateWorkflow, writeWorkflow } from "../src/workflow.js";
 import { exitCode, formatCheck, resolveBase, runChecks, selectChecks } from "../src/runner.js";
@@ -16,6 +17,7 @@ Usage:
   release-guard check <all|secrets,forbidden,audit,tests> [--base <ref>] [--head <ref>] [--full] [--format text|json]
   release-guard scan [--base <ref>] [--head <ref>] [--scope commits|working|all] [--format text|json]
   release-guard init
+  release-guard dashboard [--port <n>] [--no-open]
   release-guard install-hook
   release-guard workflow [--ref <tag|sha>] [--node <version>] [--force] [--print]
 
@@ -117,7 +119,19 @@ function workflow(argv) {
   return result.ok ? 0 : 1;
 }
 
-export const COMMANDS = { check, scan, init, workflow, "install-hook": installHookCommand, "pre-push": prePush };
+async function dashboard(argv) {
+  const options = parseArgs(argv, { ...COMMON, port: "value", "no-open": "flag" });
+  const repo = repoFrom(options);
+  const requested = Number(options.port ?? 4545);
+  if (!Number.isInteger(requested) || requested < 0 || requested > 65535) throw new Error("--port must be a port number");
+  const app = createDashboard({ repo, configFile: options.config });
+  const { url } = await app.listen(requested);
+  process.stdout.write(`Release Guard dashboard for ${repo}\n${url}\nThe link holds a session token; do not share it. Press Ctrl+C to stop.\n`);
+  if (!options["no-open"]) openBrowser(url);
+  return undefined;
+}
+
+export const COMMANDS = { check, scan, init, workflow, dashboard, "install-hook": installHookCommand, "pre-push": prePush };
 
 export function main(argv) {
   const [command, ...rest] = argv;
