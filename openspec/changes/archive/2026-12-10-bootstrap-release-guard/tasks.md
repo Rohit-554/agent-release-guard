@@ -39,5 +39,5 @@
 
 ## 8. Release
 
-- [ ] 8.1 Write the README (quick start, policy reference, dashboard, hooks, CI, Claude Code) and `examples/`; verify every documented command runs
-- [ ] 8.2 Run `openspec validate --strict`, archive the change, tag `v0.1.0`
+- [x] 8.1 Write the README (quick start, policy reference, dashboard, hooks, CI, Claude Code) and `examples/`; verify every documented command runs
+- [x] 8.2 Run `openspec validate --strict`, archive the change, tag `v0.1.0`
