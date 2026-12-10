@@ -15,7 +15,7 @@
 - [x] 3.2 Implement forbidden values (hosts, wildcard, excludes, values, safe patterns, allow); verify `tests/forbidden.test.js`
 - [x] 3.3 Implement the dependency audit with severity threshold and dated exceptions; verify `tests/audit.test.js` with a stubbed `npm`
 - [x] 3.4 Implement required tests; verify `tests/required-tests.test.js` for empty folder, passing and failing suites
-- [ ] 3.5 Implement the runner (registry, toggles, base resolution, text and JSON output) and verify exit codes in `tests/runner.test.js`
+- [x] 3.5 Implement the runner (registry, toggles, base resolution, text and JSON output) and verify exit codes in `tests/runner.test.js`
 
 ## 4. Review notes
 
