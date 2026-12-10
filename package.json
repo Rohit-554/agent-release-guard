@@ -1,0 +1,35 @@
+{
+  "name": "release-guard",
+  "version": "0.1.0",
+  "description": "Blocks secrets, production values, vulnerable dependencies and failing required tests before they ship, locally and in CI. Configure it from a local dashboard.",
+  "type": "module",
+  "bin": {
+    "release-guard": "./bin/release-guard.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    ".claude-plugin",
+    "action.yml",
+    "bin",
+    "hooks",
+    "skills",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node scripts/check-syntax.mjs",
+    "dashboard": "node bin/release-guard.js dashboard"
+  },
+  "keywords": ["secrets", "secret-scanning", "pre-push", "git-hooks", "github-action", "claude-code", "security", "ci"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rohit-554/release-guard.git"
+  },
+  "author": "Jadu",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
