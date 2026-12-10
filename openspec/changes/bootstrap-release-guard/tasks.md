@@ -23,7 +23,7 @@
 
 ## 5. CLI and local guards
 
-- [ ] 5.1 Implement `bin/release-guard.js` (`check`, `scan`, `init`, `install-hook`, `workflow`, `dashboard`, `--help`); verify `tests/cli.test.js` against a temporary repository
+- [x] 5.1 Implement `bin/release-guard.js` (`check`, `scan`, `init`, `install-hook`, `workflow`, `dashboard`, `--help`); verify `tests/cli.test.js` against a temporary repository
 - [ ] 5.2 Implement the Git pre-push hook and installer (never overwrite, refuse `core.hooksPath`); verify in `tests/hooks.test.js`
 - [ ] 5.3 Add the Claude Code plugin (`.claude-plugin/`, `hooks/hooks.json`, Claude hook, `skills/prepush`); verify the hook test allows repositories without a policy and blocks a secret
 
