@@ -11,7 +11,7 @@
 
 ## 3. Blocking checks
 
-- [ ] 3.1 Implement the secret scan with built-in, custom and disabled rules; verify `tests/secrets.test.js` (formats, placeholders, allow marker, add-then-remove, value never printed)
+- [x] 3.1 Implement the secret scan with built-in, custom and disabled rules; verify `tests/secrets.test.js` (formats, placeholders, allow marker, add-then-remove, value never printed)
 - [ ] 3.2 Implement forbidden values (hosts, wildcard, excludes, values, safe patterns, allow); verify `tests/forbidden.test.js`
 - [ ] 3.3 Implement the dependency audit with severity threshold and dated exceptions; verify `tests/audit.test.js` with a stubbed `npm`
 - [ ] 3.4 Implement required tests; verify `tests/required-tests.test.js` for empty folder, passing and failing suites
