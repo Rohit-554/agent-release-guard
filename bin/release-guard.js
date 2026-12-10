@@ -3,6 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CONFIG_FILE, configPath, loadConfig } from "../src/config.js";
 import { repoRoot, tryGit } from "../src/git.js";
+import { installHook, reviewPush } from "../src/hooks/git-hook.js";
 import { formatReview, scanReview } from "../src/review.js";
 import { exitCode, formatCheck, resolveBase, runChecks, selectChecks } from "../src/runner.js";
 
@@ -14,6 +15,7 @@ Usage:
   release-guard check <all|secrets,forbidden,audit,tests> [--base <ref>] [--head <ref>] [--full] [--format text|json]
   release-guard scan [--base <ref>] [--head <ref>] [--scope commits|working|all] [--format text|json]
   release-guard init
+  release-guard install-hook
 
 Common options:
   --repo <path>     Repository to check (default: current directory)
@@ -85,7 +87,24 @@ function init(argv) {
   return 0;
 }
 
-export const COMMANDS = { check, scan, init };
+function installHookCommand(argv) {
+  const result = installHook(repoFrom(parseArgs(argv, COMMON)));
+  (result.ok ? process.stdout : process.stderr).write(`${result.message}\n`);
+  return result.ok ? 0 : 1;
+}
+
+// Called by the installed Git hook with the remote name; Git sends the refs on stdin.
+function prePush(argv) {
+  const repo = repoRoot(process.cwd());
+  try {
+    return reviewPush({ repo, remote: argv[0] || "origin", input: readFileSync(0, "utf8") }) ? 1 : 0;
+  } catch (error) {
+    process.stdout.write(`Release Guard: local check incomplete (${error.message}). Push allowed; CI still runs the checks.\n`);
+    return 0;
+  }
+}
+
+export const COMMANDS = { check, scan, init, "install-hook": installHookCommand, "pre-push": prePush };
 
 export function main(argv) {
   const [command, ...rest] = argv;
