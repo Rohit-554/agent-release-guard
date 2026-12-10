@@ -2,11 +2,11 @@
 
 ## 1. Scaffold
 
-- [ ] 1.1 Add `package.json` (bin `release-guard`, Node 20+, no dependencies), MIT licence, `.gitignore`, `.gitattributes` and `scripts/check-syntax.mjs`; verify `npm run check` passes
+- [x] 1.1 Add `package.json` (bin `release-guard`, Node 20+, no dependencies), MIT licence, `.gitignore`, `.gitattributes` and `scripts/check-syntax.mjs`; verify `npm run check` passes
 
 ## 2. Policy
 
-- [ ] 2.1 Implement `src/config.js` (defaults, merge, validation, glob matching, `stripDefaults`) and verify `tests/config.test.js` covers invalid regex, unknown check, missing reason and defaults
+- [x] 2.1 Implement `src/config.js` (defaults, merge, validation, glob matching, `stripDefaults`) and verify `tests/config.test.js` covers invalid regex, unknown check, missing reason and defaults
 - [ ] 2.2 Implement `src/git.js` (run git, added lines per commit, file listing, safe text read) and verify the diff parser test passes
 
 ## 3. Blocking checks
