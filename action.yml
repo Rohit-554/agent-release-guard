@@ -1,0 +1,44 @@
+name: Release Guard
+description: Run one Release Guard check (secrets, forbidden, audit or tests) and fail the job on a blocking finding
+author: Jadu
+branding:
+  icon: shield
+  color: green
+inputs:
+  check:
+    description: secrets, forbidden, audit or tests
+    required: true
+  base:
+    description: Base commit for the secret scan; empty or all zeros scans every file
+    required: false
+    default: ''
+  head:
+    description: Head commit for the secret scan
+    required: false
+    default: HEAD
+  config:
+    description: Path to the policy file
+    required: false
+    default: release-guard.config.json
+runs:
+  using: composite
+  steps:
+    - name: Release Guard ${{ inputs.check }}
+      shell: bash
+      env:
+        RG_CHECK: ${{ inputs.check }}
+        RG_BASE: ${{ inputs.base }}
+        RG_HEAD: ${{ inputs.head }}
+        RG_CONFIG: ${{ inputs.config }}
+      run: |
+        report="$(mktemp)"
+        trap 'rm -f "$report"' EXIT
+        args=(check "$RG_CHECK" --repo "$GITHUB_WORKSPACE" --head "$RG_HEAD" --config "$RG_CONFIG")
+        if [ -z "$RG_BASE" ] || [[ "$RG_BASE" =~ ^0+$ ]]; then args+=(--full); else args+=(--base "$RG_BASE"); fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/release-guard.js" "${args[@]}" >"$report"
+        status=$?
+        set -e
+        cat "$report"
+        { echo '```'; cat "$report"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit "$status"

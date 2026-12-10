@@ -5,6 +5,7 @@ import { CONFIG_FILE, configPath, loadConfig } from "../src/config.js";
 import { repoRoot, tryGit } from "../src/git.js";
 import { installHook, reviewPush } from "../src/hooks/git-hook.js";
 import { formatReview, scanReview } from "../src/review.js";
+import { generateWorkflow, writeWorkflow } from "../src/workflow.js";
 import { exitCode, formatCheck, resolveBase, runChecks, selectChecks } from "../src/runner.js";
 
 const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
@@ -16,6 +17,7 @@ Usage:
   release-guard scan [--base <ref>] [--head <ref>] [--scope commits|working|all] [--format text|json]
   release-guard init
   release-guard install-hook
+  release-guard workflow [--ref <tag|sha>] [--node <version>] [--force] [--print]
 
 Common options:
   --repo <path>     Repository to check (default: current directory)
@@ -104,7 +106,18 @@ function prePush(argv) {
   }
 }
 
-export const COMMANDS = { check, scan, init, "install-hook": installHookCommand, "pre-push": prePush };
+function workflow(argv) {
+  const options = parseArgs(argv, { ...COMMON, ref: "value", node: "value", force: "flag", print: "flag" });
+  const repo = repoFrom(options);
+  const config = loadConfig(repo, options.config);
+  const settings = { ref: options.ref, nodeVersion: options.node };
+  if (options.print) { process.stdout.write(generateWorkflow(config, settings)); return 0; }
+  const result = writeWorkflow(repo, config, { ...settings, force: options.force });
+  (result.ok ? process.stdout : process.stderr).write(`${result.message}\n`);
+  return result.ok ? 0 : 1;
+}
+
+export const COMMANDS = { check, scan, init, workflow, "install-hook": installHookCommand, "pre-push": prePush };
 
 export function main(argv) {
   const [command, ...rest] = argv;

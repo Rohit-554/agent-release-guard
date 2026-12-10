@@ -29,7 +29,7 @@
 
 ## 6. CI
 
-- [ ] 6.1 Add `action.yml` and `src/workflow.js` (generator with marker and `--force`); verify `tests/workflow.test.js`
+- [x] 6.1 Add `action.yml` and `src/workflow.js` (generator with marker and `--force`); verify `tests/workflow.test.js`
 - [ ] 6.2 Add this repository's own CI (`npm run check`, `npm test` on Node 20 and 22, plus dogfooding the secret scan)
 
 ## 7. Dashboard
