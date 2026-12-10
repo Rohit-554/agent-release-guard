@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "baseBranch": "main",
+  "checks": { "tests": true },
+  "secrets": {
+    "rules": [
+      { "id": "acme-key", "name": "Acme internal API key", "pattern": "acme_(?:live|test)_[a-z0-9]{32}" }
+    ],
+    "disabledRules": [],
+    "exclude": ["fixtures/**"]
+  },
+  "forbidden": {
+    "hosts": ["example.com", "app-*.vercel.app"],
+    "excludeHosts": ["staging.example.com", "app-*-preview.vercel.app"],
+    "values": ["pk_live_", "org_prod_123"],
+    "safePatterns": ["\\bisProduction\\(\\)", "\\bprocess\\.env\\.[A-Z_]+\\s*\\?\\?"],
+    "allow": [
+      { "path": "src/links.js", "value": "docs.example.com", "reason": "Public documentation link, same on every stage" }
+    ]
+  },
+  "audit": {
+    "severity": "high",
+    "omitDev": true,
+    "exceptions": [
+      { "id": "GHSA-xxxx-xxxx-xxxx", "reason": "Not reachable: the image optimiser is disabled", "expires": "2027-03-31" }
+    ]
+  },
+  "tests": {
+    "dirs": ["tests/security"],
+    "nodeArgs": ["--experimental-strip-types"]
+  },
+  "review": {
+    "rules": [
+      { "id": "billing", "paths": ["src/billing/**"], "severity": "high", "message": "Billing changed: check amounts, currencies and idempotency." }
+    ]
+  },
+  "hooks": { "blockOn": ["secrets", "forbidden"] }
+}

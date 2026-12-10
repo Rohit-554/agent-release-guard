@@ -1,0 +1,5 @@
+# The checks are only as strong as the files that configure them.
+# Replace @your-org/security with the people who approve policy changes.
+/release-guard.config.json  @your-org/security
+/.github/                   @your-org/security
+/tests/security/            @your-org/security
