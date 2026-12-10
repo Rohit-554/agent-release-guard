@@ -19,7 +19,7 @@
 
 ## 4. Review notes
 
-- [ ] 4.1 Implement `src/review.js` with built-in and custom rules; verify `tests/review.test.js`
+- [x] 4.1 Implement `src/review.js` with built-in and custom rules; verify `tests/review.test.js`
 
 ## 5. CLI and local guards
 
