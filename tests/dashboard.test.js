@@ -101,3 +101,9 @@ test("serves the page with a strict content security policy", () => withDashboar
   assert.equal((await request(port, { path: "/app.js" })).status, 200);
   assert.equal((await request(port, { path: "/../package.json" })).status, 404);
 }));
+
+test("paths under the home folder are shown with ~", async () => {
+  const { displayPath } = await import("../src/dashboard/server.js");
+  assert.equal(displayPath("C:\\Users\\sam\\code\\shop", "C:\\Users\\sam"), "~/code/shop");
+  assert.equal(displayPath("/srv/shop", "/home/sam"), "/srv/shop");
+});

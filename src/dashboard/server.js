@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 import http from "node:http";
+import { homedir } from "node:os";
 import { CHECK_NAMES, CONFIG_FILE, DEFAULTS, compilePattern, loadConfig, mergeDefaults, readRawConfig, saveConfig, stripDefaults, validateConfig } from "../config.js";
 import { git, tryGit } from "../git.js";
 import { BUILTIN_RULES } from "../checks/secrets.js";
@@ -47,6 +48,12 @@ function changedPaths(repo, files) {
     .split("\0").filter(Boolean).map((entry) => entry.slice(3));
 }
 
+export function displayPath(repo, home = homedir()) {
+  const normalized = repo.replaceAll("\\", "/");
+  const base = home.replaceAll("\\", "/");
+  return normalized.toLowerCase().startsWith(`${base.toLowerCase()}/`) ? `~${normalized.slice(base.length)}` : normalized;
+}
+
 export function createDashboard({ repo, configFile = CONFIG_FILE, token = randomBytes(32).toString("hex") }) {
   let port = 0;
   const managedFiles = [configFile.replaceAll("\\", "/"), WORKFLOW_FILE];
@@ -61,6 +68,8 @@ export function createDashboard({ repo, configFile = CONFIG_FILE, token = random
     return {
       version: VERSION,
       repo,
+      // Shown as ~/... so a shared screenshot does not reveal the account name.
+      displayPath: displayPath(repo),
       name: repo.split(/[\\/]/).pop(),
       branch: tryGit(repo, ["branch", "--show-current"]) || "(detached)",
       configFile,

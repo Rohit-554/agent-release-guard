@@ -216,7 +216,7 @@ function renderOverview() {
   return [
     h("h1", { text: "Overview" }),
     card("Repository", null, h("div", { class: "grid" },
-      stat("Path", server.repo),
+      stat("Path", server.displayPath),
       stat("Branch", server.branch),
       stat("Policy", server.exists ? server.configFile : "Not created yet (defaults)"),
       stat("Checks on", enabled.map((check) => check.job).join(", ") || "none"),
