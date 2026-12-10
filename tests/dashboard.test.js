@@ -92,3 +92,12 @@ test("installs the hook, writes the workflow and commits only managed files", ()
   assert.equal(sh(repo, "log", "-1", "--format=%s"), "Configure Release Guard");
   assert.match(sh(repo, "status", "--porcelain"), /^A {2}unrelated\.txt$/m);
 }));
+
+test("serves the page with a strict content security policy", () => withDashboard(async ({ port }) => {
+  const page = await request(port, { path: "/" });
+  assert.equal(page.status, 200);
+  assert.match(page.text, /<script type="module" src="\/app\.js">/);
+  assert.match(page.headers["content-security-policy"], /script-src 'self';/);
+  assert.equal((await request(port, { path: "/app.js" })).status, 200);
+  assert.equal((await request(port, { path: "/../package.json" })).status, 404);
+}));

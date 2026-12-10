@@ -35,7 +35,7 @@
 ## 7. Dashboard
 
 - [x] 7.1 Implement the dashboard server and API (state, config save, pattern test, run checks, install hook, workflow, commit) with token, Host and Origin checks; verify `tests/dashboard.test.js`
-- [ ] 7.2 Build the dashboard UI (`src/dashboard/index.html`) with sections for every policy area, raw JSON, run results and commit; verify by launching it against a sample repository
+- [x] 7.2 Build the dashboard UI (`src/dashboard/index.html`) with sections for every policy area, raw JSON, run results and commit; verify by launching it against a sample repository
 
 ## 8. Release
 

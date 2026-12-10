@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Release Guard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <strong>Release Guard</strong>
+        <span id="repo-label" class="muted"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="save-state" class="pill"></span>
+      <button id="save" class="primary" type="button">Save policy</button>
+      <button id="commit-open" type="button">Commit…</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="nav" aria-label="Sections"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="commit-dialog">
+    <form method="dialog" id="commit-form">
+      <h2>Commit to the repository</h2>
+      <p class="muted">Commits only the policy file and the generated workflow on the current branch. Other staged work is left alone. Pushing stays with you.</p>
+      <p id="commit-files" class="mono"></p>
+      <label>Message <input id="commit-message" required maxlength="200" value="Update Release Guard policy"></label>
+      <div class="dialog-actions">
+        <button value="cancel" type="button" id="commit-cancel">Cancel</button>
+        <button value="ok" class="primary" id="commit-submit">Commit</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
